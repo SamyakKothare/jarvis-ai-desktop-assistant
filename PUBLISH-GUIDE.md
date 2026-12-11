@@ -1,13 +1,14 @@
 # Publishing the local JARVIS source
 
-The public repository currently contains project documentation only. The actual application source lives on the developer's Windows PC at `D:\my-agent`.
+The public repository currently contains project documentation only. The actual application source lives in the developer's local project directory. Set `$sourceRoot` below to that directory.
 
 ## 1. Inspect before staging
 
 Open PowerShell. Do not copy the personal Obsidian vault or any local credential/config directories into the repository.
 
 ```powershell
-Set-Location D:\my-agent
+$sourceRoot = "C:\Path\To\my-agent"
+Set-Location $sourceRoot
 git status --short
 git remote -v
 git branch --show-current
@@ -40,7 +41,7 @@ Do not run `git add .` until every listed path has been reviewed. Add only inten
 
 ## 4. Connect this repository
 
-The new GitHub repository is:
+The portfolio repository is:
 
 ```text
 https://github.com/SamyakKothare/jarvis-ai-desktop-assistant
