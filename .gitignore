@@ -12,8 +12,10 @@ credentials/
 *token*
 
 # Personal memory and private data
-Sam's Memory/
-**/Sam's Memory/
+personal-vault/
+**/personal-vault/
+user-memory/
+**/user-memory/
 memory/
 private/
 personal/
