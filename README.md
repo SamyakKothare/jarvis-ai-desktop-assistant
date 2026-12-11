@@ -1,7 +1,6 @@
 # JARVIS — Personal AI Desktop Assistant
 
-![JARVIS project cover](<img width="1672" height="941" alt="jarvis-cover-art" src="https://github.com/user-attachments/assets/60c13a6a-0c1f-4319-b99d-b81e2a95ea50" />
-)
+![JARVIS project cover](docs/assets/jarvis-cover-art.png)
 
 A modular, voice-controlled desktop assistant for Windows, combining push-to-talk interaction, speech recognition, text-to-speech, agentic tool use, local project context, and a visual workspace.
 
