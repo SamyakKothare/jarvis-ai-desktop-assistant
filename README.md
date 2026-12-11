@@ -18,6 +18,7 @@ A real demonstration should show the running desktop application: startup, Home-
 | AI Visualizer | Visual assistant interface |
 | BareHands | Visual workspace / glass-board component |
 | Fullstack Agent | Startup and integration layer |
+| AI Memory Vault | Assistant memory-vault setup/templates; private user vault excluded |
 | OmniRoute | Local model gateway |
 | Kilo Free combo | Current configured AI route |
 | Faster-Whisper | Speech recognition |
@@ -56,8 +57,8 @@ Backtalk (push-to-talk)
    v
 Kokoro (text-to-speech)
 
-AI Visualizer and BareHands provide visual/workspace components.
-A private Obsidian vault may provide local context; it is never part of this repository.
+AI Visualizer and BareHands provide visual/workspace components. AI Memory Vault provides the upstream setup/templates for a local vault.
+A private Obsidian vault may provide local context; its personal notes are never part of this repository.
 ```
 
 ## Configuration notes
@@ -74,6 +75,7 @@ Your own configuration may differ. Never commit API tokens, passwords, local env
 ├── ai-visualizer/
 ├── barehands/
 ├── fullstack-agent/
+├── ai-memory-vault/
 ├── docs/
 │   ├── architecture/
 │   └── demo/
@@ -111,7 +113,7 @@ If a credential has ever been committed, deleting it from the latest commit is n
 
 ## License
 
-The combined project is distributed under the GNU Affero General Public License v3.0 (AGPL-3.0), subject to the original notices and license files retained with each upstream component. See [`LICENSE`](LICENSE) and [`UPSTREAMS.md`](UPSTREAMS.md). Review component-specific terms and notices before redistributing modified versions.
+The AGPL-3.0 software components retain their original license notices; AI Memory Vault content is separately licensed under CC BY-SA 4.0. See [`LICENSE`](LICENSE), [`UPSTREAMS.md`](UPSTREAMS.md), and each component's own license file. This is an aggregate of separately licensed components; review the applicable terms before redistributing modifications.
 
 ## Disclaimer
 
