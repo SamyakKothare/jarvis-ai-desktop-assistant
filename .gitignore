@@ -14,6 +14,7 @@ credentials/
 # Personal memory and private data
 Sam's Memory/
 **/Sam's Memory/
+ai-memory-vault/
 memory/
 private/
 personal/
@@ -61,6 +62,7 @@ models/
 *.onnx
 *.engine
 *.wav
+!**/assets/thinking.wav
 *.mp3
 *.mp4
 *.mkv
@@ -82,12 +84,14 @@ desktop.ini
 *.local.json
 
 # Runtime state
-state/
+state/state
+state/mood.json
+state/wave.json
 cache/
 temp/
 tmp/
 *.pid
 *.sock
 
-# Keep intentional demo assets only after reviewing them
+# Intentional demo placeholder
 !docs/demo/.gitkeep
