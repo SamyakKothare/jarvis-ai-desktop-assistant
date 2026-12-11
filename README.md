@@ -4,15 +4,17 @@
 
 A modular, voice-controlled desktop assistant for Windows, combining push-to-talk interaction, speech recognition, text-to-speech, agentic tool use, local project context, and a visual workspace.
 
-> **Project status:** The GitHub repository has been created. The source code has not yet been imported from the developer's Windows machine. Features below describe the current local project and will be reconciled against the audited source tree before a release.
+> **Project status:** The public repository contains the reviewed source snapshot for the five included components, project documentation, and a GitHub Pages showcase. The personal Obsidian vault and private local configuration are excluded. Installation on a clean Windows machine has not yet been independently verified.
 
 ## Demo
 
-**Video demo:** Coming soon.
+**Video demonstration:** [Watch the JARVIS demo on Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing).
 
-A real demonstration should show the running desktop application: startup, Home-key push-to-talk, spoken response, one safe tool operation, and the visual interface. A browser-hosted website can present the project, but it cannot reproduce the full desktop assistant.
+The video is also embedded in the [JARVIS project showcase](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/).
 
-## Current project components
+The showcase presents the project; it does not host or execute the Windows desktop assistant. The Drive video must remain shared as **Anyone with the link — Viewer** for public visitors to watch it.
+
+## Project components
 
 | Component | Role |
 |---|---|
@@ -22,7 +24,7 @@ A real demonstration should show the running desktop application: startup, Home-
 | Fullstack Agent | Startup and integration layer |
 | AI Memory Vault | Assistant memory-vault setup/templates; private user vault excluded |
 | OmniRoute | Local model gateway |
-| Kilo Free combo | Current configured AI route |
+| Kilo Free combo | Configured AI route in the developer's local setup |
 | Faster-Whisper | Speech recognition |
 | Kokoro | Text-to-speech |
 | Obsidian | Optional local memory/context integration; personal vault is not included |
@@ -38,7 +40,32 @@ The developer has tested the following on their Windows machine:
 - Windows user-level `ANTHROPIC_MODEL` was changed to `jarvis-kilo`.
 - The developer reported successful voice interaction after this change.
 
-These are local test results, not a guarantee that installation works on a clean machine. Reproducible installation instructions and a recorded demo are still pending.
+These are local test results, not a guarantee that installation works on a clean machine.
+
+## Repository structure
+
+```text
+.
+├── ai-memory-vault/
+├── ai-visualizer/
+├── backtalk/
+├── barehands/
+├── fullstack-agent/
+├── docs/
+│   ├── assets/
+│   └── index.html
+├── scripts/
+│   └── setup_obsidian_vault.py
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── .gitignore
+├── LICENSE
+├── PUBLISH-GUIDE.md
+├── SECURITY.md
+├── UPSTREAMS.md
+└── README.md
+```
 
 ## Architecture (high level)
 
@@ -59,7 +86,7 @@ Backtalk (push-to-talk)
    v
 Kokoro (text-to-speech)
 
-AI Visualizer and BareHands provide visual/workspace components. AI Memory Vault provides the upstream setup/templates for a local vault.
+AI Visualizer and BareHands provide visual/workspace components. AI Memory Vault provides upstream setup/templates for a local vault.
 A private Obsidian vault may provide local context; its personal notes are never part of this repository.
 ```
 
@@ -69,47 +96,20 @@ The current developer setup uses Windows, an OmniRoute gateway at `http://localh
 
 Your own configuration may differ. Never commit API tokens, passwords, local environment files, private recordings, personal notes, machine-specific configuration, or logs containing secrets.
 
-## Planned repository structure
+## Security and privacy
 
-```text
-.
-├── backtalk/
-├── ai-visualizer/
-├── barehands/
-├── fullstack-agent/
-├── ai-memory-vault/
-├── docs/
-│   ├── architecture/
-│   └── demo/
-├── config/
-├── scripts/
-├── .gitignore
-└── README.md
-```
-
-This is the intended structure only. The actual source directories will be confirmed during the local import.
-
-## Security before publishing
-
-The source import must exclude at least:
-
-- API keys, tokens, passwords, cookies, certificates, and `.env` files.
-- The personal Obsidian vault and private notes.
-- Voice recordings, transcripts, and personal logs.
-- Local caches, downloaded model weights, installers, and temporary files.
-- Machine-specific absolute paths and personal account identifiers.
-- Third-party code or assets that cannot be redistributed.
+The published repository intentionally excludes the developer's personal Obsidian vault and private local worktree/settings. Before future commits, inspect the staged file list and scan for secrets. Do not publish API keys, tokens, passwords, cookies, certificates, `.env` files, private recordings, personal notes, local caches, downloaded model weights, installers, or machine-specific configuration.
 
 If a credential has ever been committed, deleting it from the latest commit is not enough: revoke or rotate it.
 
 ## Roadmap
 
-- [ ] Audit the local source tree and existing Git history.
-- [ ] Import the reviewed application source.
-- [ ] Add safe example configuration files.
+- [x] Audit the local source tree and review files for publication.
+- [x] Import the reviewed component source into the public repository.
+- [ ] Add and verify safe example configuration files.
 - [ ] Document installation and startup on a clean Windows machine.
 - [ ] Add an architecture diagram based on the actual source.
-- [ ] Record and link a real demo video.
+- [x] Record and link a real demo video.
 - [ ] Add genuine screenshots of the running application.
 - [x] Add GNU Affero General Public License v3.0; preserve the individual component license notices.
 
