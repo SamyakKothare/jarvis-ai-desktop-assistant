@@ -1,85 +1,64 @@
-# Publishing the local JARVIS source
+# Maintaining the JARVIS GitHub showcase
 
-The public repository currently contains project documentation only. The actual application source lives in the developer's local project directory. Set `$sourceRoot` below to that directory.
+The public repository already contains the reviewed source snapshot and the GitHub Pages showcase:
 
-## 1. Inspect before staging
-
-Open PowerShell. Do not copy the personal Obsidian vault or any local credential/config directories into the repository.
-
-```powershell
-$sourceRoot = "C:\Path\To\my-agent"
-Set-Location $sourceRoot
-git status --short
-git remote -v
-git branch --show-current
-```
-
-If this is already a Git repository, preserve its history and inspect its existing remotes before changing anything. Do not overwrite an existing origin blindly.
-
-## 2. Check the private directories
-
-At minimum, exclude the canonical personal vault:
-
-```powershell
-git check-ignore -v "<PRIVATE_VAULT_FOLDER>"
-```
-
-The repository-level `.gitignore` should exclude credentials, private memory, logs, model weights, caches, recordings, and environment files. Review local configuration files manually; filenames alone cannot prove that they contain no secrets.
-
-## 3. Scan before adding
-
-Run a secret scanner appropriate for your environment (for example, Gitleaks) and inspect the results. Do not paste secret values into chat or commit them. Rotate any credential that may already have been exposed.
-
-Review the staged file list before every commit:
-
-```powershell
-git add -N .
-git status --short
-```
-
-Do not run `git add .` until every listed path has been reviewed. Add only intended source directories and safe documentation/assets.
-
-## 4. Connect this repository
-
-The portfolio repository is:
-
-```text
 https://github.com/SamyakKothare/jarvis-ai-desktop-assistant
-```
 
-First inspect whether this local project already has an `origin`. If it does, preserve it and add the new destination with a distinct remote name:
+The original local project at `D:\my-agent` was kept separate. Publishing was performed from a separate staging clone at `D:\JARVIS-GitHub-Staging`; do not treat the original project folders as the publishing workspace.
 
-```powershell
-git remote add portfolio https://github.com/SamyakKothare/jarvis-ai-desktop-assistant.git
-```
+## 1. Preserve private material
 
-If `portfolio` already exists, inspect it rather than replacing it.
+Never add the personal Obsidian vault (including `Sam's Memory`), private notes, local `.claude` worktree/settings, credentials, `.env` files, API tokens, cookies, personal recordings, logs containing secrets, model weights, caches, or installers.
 
-After committing only reviewed files, push the intended branch:
+Before staging any future change, inspect the exact files:
 
 ```powershell
-git push -u portfolio HEAD:main
+git status --short
+git diff --stat
+git diff
+git diff --cached --name-only
 ```
 
-Do not force-push. If the remote has a README commit already, fetch and integrate it first.
+Use a secret scanner such as Gitleaks and inspect the results. A filename scan alone cannot prove that a file is safe. If a credential may have been committed, revoke or rotate it; deleting it in a later commit is not sufficient.
 
-## 5. GitHub Pages
+## 2. Make future source changes safely
 
-After the source and landing page have been reviewed, open repository **Settings → Pages** and configure deployment from the `main` branch, `/docs` folder. The intended site URL is:
+Work from the separate publishing clone, not the original local project or the upstream component clones. Review upstream license and attribution requirements before copying or redistributing any third-party changes.
 
-```text
+Stage only the intended paths. Avoid blindly running `git add .`. Review the staged diff and run:
+
+```powershell
+git diff --cached --check
+git diff --cached --stat
+git status --short
+```
+
+Commit and push to `main` only after reviewing the staged contents. Do not force-push or overwrite upstream component remotes.
+
+## 3. GitHub Pages deployment
+
+The showcase is deployed from the `docs/` folder using the workflow in `.github/workflows/pages.yml`. Changes to `docs/**` or the workflow on `main` trigger deployment automatically.
+
+Published website:
+
 https://samyakkothare.github.io/jarvis-ai-desktop-assistant/
-```
 
-The page is only a static project showcase. It does not host or execute the Windows desktop assistant.
+This is a static project showcase, not a hosted copy of the Windows desktop application.
 
-## 6. Demo recording
+## 4. Updating the demo video
 
-Record a short real demonstration showing:
-1. Starting the desktop assistant.
-2. Home-key push-to-talk.
-3. A spoken question and Jarvis's audio response.
-4. One safe, non-destructive file/tool action.
-5. The visual interface.
+The current showcase embeds the demo from Google Drive. The file must be shared as **Anyone with the link — Viewer** for public visitors to play it.
 
-Before publishing, trim any windows, notification banners, usernames, private documents, tokens, or personal recordings from the video. Upload the reviewed video to a public video platform and add its URL to the README and showcase page.
+Current video link:
+
+https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view
+
+The website embeds the Drive preview URL in `docs/index.html`. To replace the video, update both:
+- The iframe `src` in `docs/index.html` to `https://drive.google.com/file/d/NEW_FILE_ID/preview`.
+- The demo URL in the README to the corresponding Drive sharing URL.
+
+Do not commit the raw video file into this repository; embedding the hosted video keeps the Git repository smaller.
+
+## 5. Licensing
+
+This repository aggregates separately licensed components. Preserve upstream copyright notices and each component's license file. The AGPL-3.0 components and the CC BY-SA 4.0 AI Memory Vault content have distinct terms; review `LICENSE` and `UPSTREAMS.md` before redistributing modifications.
