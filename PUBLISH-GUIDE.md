@@ -21,7 +21,7 @@ If this is already a Git repository, preserve its history and inspect its existi
 At minimum, exclude the canonical personal vault:
 
 ```powershell
-git check-ignore -v "Sam's Memory"
+git check-ignore -v "<PRIVATE_VAULT_FOLDER>"
 ```
 
 The repository-level `.gitignore` should exclude credentials, private memory, logs, model weights, caches, recordings, and environment files. Review local configuration files manually; filenames alone cannot prove that they contain no secrets.
