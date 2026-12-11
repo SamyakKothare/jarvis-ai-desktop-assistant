@@ -30,7 +30,7 @@ The developer has tested the following on their Windows machine:
 
 - Claude Code returned the exact test response through the `jarvis-kilo` model alias.
 - OmniRoute request logs showed a successful request through the `jarvis-kilo` combo to Kilo Free / Kilo Auto Free.
-- Claude Code successfully read the first heading of the local `D:\my-agent\CLAUDE.md` file.
+- Claude Code successfully read the first heading of the developer's local assistant instruction file.
 - Backtalk's `gateway.model` and `gateway.deep_model` were changed to `jarvis-kilo`.
 - Windows user-level `ANTHROPIC_MODEL` was changed to `jarvis-kilo`.
 - The developer reported successful voice interaction after this change.
@@ -107,11 +107,11 @@ If a credential has ever been committed, deleting it from the latest commit is n
 - [ ] Add an architecture diagram based on the actual source.
 - [ ] Record and link a real demo video.
 - [ ] Add genuine screenshots of the running application.
-- [ ] Choose and add an appropriate open-source license, if desired.
+- [x] Add GNU Affero General Public License v3.0; preserve the individual component license notices.
 
 ## License
 
-No license has been selected. Until one is added, normal copyright applies; public visibility does not automatically grant permission to reuse the code.
+The combined project is distributed under the GNU Affero General Public License v3.0 (AGPL-3.0), subject to the original notices and license files retained with each upstream component. See [`LICENSE`](LICENSE) and [`UPSTREAMS.md`](UPSTREAMS.md). Review component-specific terms and notices before redistributing modified versions.
 
 ## Disclaimer
 
