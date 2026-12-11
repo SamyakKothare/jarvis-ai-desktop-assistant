@@ -13,7 +13,8 @@
     h1{font-size:clamp(3rem,9vw,6rem);letter-spacing:.12em;line-height:1;margin:0;text-shadow:0 0 30px #22d3ee66}h2{font-size:1.5rem;margin-top:38px}.tag{color:var(--cyan);letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;margin:14px 0}.cover{display:block;width:min(100%,880px);height:auto;margin:24px auto;border:1px solid var(--line);border-radius:16px}
     p{color:var(--muted)}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}.btn{display:inline-block;padding:11px 18px;border:1px solid var(--cyan);border-radius:10px;color:var(--white);text-decoration:none;background:#0b3446}.btn.secondary{border-color:#31536a;background:#102033}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}.card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.card h3{margin:0 0 6px;color:var(--cyan)}.card p{margin:0;font-size:.94rem}
-    .demo{border:1px dashed #28617a;border-radius:16px;padding:30px;text-align:center;background:#0b1c2c}.demo strong{color:var(--cyan)}
+    .demo{border:1px solid var(--line);border-radius:16px;padding:20px;background:#0b1c2c}.demo strong{color:var(--cyan)}.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#020811}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .demo-link{display:inline-block;margin-top:14px;color:var(--cyan);text-decoration:none}.demo-link:hover{text-decoration:underline}
     footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px;font-size:.9rem;color:#7993a3}
     code{color:#a5f3fc}
   </style>
@@ -25,7 +26,7 @@
     <p>Voice-first interaction. Agentic workflows. A desktop assistant you can extend.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/SamyakKothare/jarvis-ai-desktop-assistant">View source on GitHub</a>
-      <a class="btn secondary" href="https://github.com/SamyakKothare/jarvis-ai-desktop-assistant#demo">Watch the demo</a>
+      <a class="btn secondary" href="#demo">Watch the demo</a>
     </div>
     <p><strong>Windows · Push-to-talk · Speech recognition · Text-to-speech · AI tools</strong></p>
   </section>
@@ -36,9 +37,20 @@
     <article class="card"><h3>Visual workspace</h3><p>Separate visualizer and workspace components complement the voice experience.</p></article>
     <article class="card"><h3>Local context</h3><p>Includes upstream memory-vault setup/templates. Personal memory notes stay private and are never published.</p></article>
   </section>
-  <h2>Video demonstration</h2>
-  <section class="demo"><strong>Demo video coming soon</strong><p>A real recording of the running Windows application will be linked here after testing and redaction.</p></section>
+  <h2 id="demo">Video demonstration</h2>
+  <section class="demo">
+    <div class="video-frame">
+      <iframe
+        src="https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/preview"
+        title="JARVIS desktop assistant demonstration video"
+        loading="lazy"
+        allow="autoplay"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <a class="demo-link" href="https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view" target="_blank" rel="noopener noreferrer">Open video in Google Drive</a>
+  </section>
   <h2>Project status</h2>
-  <p>This page is a project showcase, not a hosted copy of the Windows desktop application. Installation and full source import are being documented. See the repository README for current verified tests and limitations.</p>
+  <p>This page is a project showcase, not a hosted copy of the Windows desktop application. The repository contains the published source snapshot and project documentation. Installation on a clean Windows machine is not yet independently verified; see the repository README for current tests and limitations.</p>
   <footer>Independent personal project. Not affiliated with Marvel or any third-party service or dependency mentioned in the documentation.</footer>
 </main></body></html>
