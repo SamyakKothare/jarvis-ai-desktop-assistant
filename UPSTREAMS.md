@@ -23,7 +23,7 @@ The following two imported Backtalk files contain my OmniRoute gateway patch. Th
 | `backtalk/backtalk/brain.py` | Added `_gateway_env(model)` to read the configured gateway token from the process environment at connection time, fail fast when the base URL or token is missing, and return the gateway environment values. The helper is wired into `ClaudeAgentOptions(env=_gateway_env(self.model))`. |
 | `backtalk/backtalk/config.py` | Added the optional gateway configuration block and gateway-specific normal/deep model overrides, so the explicit model passed by the SDK matches the configured OmniRoute model alias. |
 
-Review the dated notices and changes in [Pull Request #1](https://github.com/SamyakKothare/jarvis-ai-desktop-assistant/pull/1). The PR is a draft and has not been merged into `main`.
+Review the dated notices and changes in [Pull Request #1](https://github.com/SamyakKothare/jarvis-ai-desktop-assistant/pull/1), which was merged into `main` on December 12, 2026. The merge commit is [`baf1e6a`](https://github.com/SamyakKothare/jarvis-ai-desktop-assistant/commit/baf1e6a2e54f80b8b0027e87aee42d63a8e6ae2b).
 
 ## Project-authored files and licensing
 
