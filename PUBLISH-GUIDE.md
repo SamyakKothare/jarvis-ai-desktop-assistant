@@ -1,14 +1,14 @@
 # Maintaining the JARVIS GitHub showcase
 
-The public repository already contains the reviewed source snapshot and the GitHub Pages showcase:
+The public repository contains the reviewed source snapshot and the GitHub Pages showcase:
 
 https://github.com/SamyakKothare/jarvis-ai-desktop-assistant
 
-The original local project at `D:\my-agent` was kept separate. Publishing was performed from a separate staging clone at `D:\JARVIS-GitHub-Staging`; do not treat the original project folders as the publishing workspace.
+Keep the original working project and the separate publishing/staging clone independent. Do not copy changes into upstream component checkouts or rewrite their Git remotes during portfolio publishing.
 
 ## 1. Preserve private material
 
-Never add the personal Obsidian vault (including `Sam's Memory`), private notes, local `.claude` worktree/settings, credentials, `.env` files, API tokens, cookies, personal recordings, logs containing secrets, model weights, caches, or installers.
+Never add private personal memory, private notes, local assistant settings or worktree state, credentials, `.env` files, API tokens, cookies, personal recordings, logs containing secrets, model weights, caches, or installers.
 
 Before staging any future change, inspect the exact files:
 
@@ -23,7 +23,7 @@ Use a secret scanner such as Gitleaks and inspect the results. A filename scan a
 
 ## 2. Make future source changes safely
 
-Work from the separate publishing clone, not the original local project or the upstream component clones. Review upstream license and attribution requirements before copying or redistributing any third-party changes.
+Work from the separate publishing clone, not the original working project or the upstream component clones. Review upstream license and attribution requirements before copying or redistributing any third-party changes.
 
 Stage only the intended paths. Avoid blindly running `git add .`. Review the staged diff and run:
 
@@ -33,7 +33,7 @@ git diff --cached --stat
 git status --short
 ```
 
-Commit and push to `main` only after reviewing the staged contents. Do not force-push or overwrite upstream component remotes.
+Commit and push only the intended branch after reviewing the staged contents. Do not force-push or overwrite upstream component remotes.
 
 ## 3. GitHub Pages deployment
 
@@ -47,7 +47,7 @@ This is a static project showcase, not a hosted copy of the Windows desktop appl
 
 ## 4. Updating the demo video
 
-The current showcase embeds the demo from Google Drive. The file must be shared as **Anyone with the link — Viewer** for public visitors to play it.
+The current showcase embeds the demo from Google Drive. The file must be shared as **Anyone with the link - Viewer** for public visitors to play it.
 
 Current video link:
 
@@ -61,4 +61,4 @@ Do not commit the raw video file into this repository; embedding the hosted vide
 
 ## 5. Licensing
 
-This repository aggregates separately licensed components. Preserve upstream copyright notices and each component's license file. The AGPL-3.0 components and the CC BY-SA 4.0 AI Memory Vault content have distinct terms; review `LICENSE` and `UPSTREAMS.md` before redistributing modifications.
+This repository aggregates separately licensed components. Preserve upstream copyright notices and each component's license file. The AGPL components and the CC BY-SA 4.0 AI Memory Vault content have distinct terms; review `LICENSE` and `UPSTREAMS.md` before redistributing modifications.
