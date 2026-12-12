@@ -5,7 +5,7 @@ This repository combines source snapshots from five independently maintained ups
 | Included component | Upstream repository | Upstream snapshot commit SHA | License status in the imported materials |
 |---|---|---|---|
 | Backtalk | https://github.com/jaredrhod/backtalk | TODO: fill in | AGPL-3.0-or-later is stated in the upstream source header; the retained LICENSE file is the AGPL version 3 text |
-| AI Visualizer | https://github.com/jaredrhod/ai-visualizer | TODO: fill in | Retained LICENSE file is AGPL version 3; exact upstream "or later" declaration: VERIFY |
+| AI Visualizer | https://github.com/jaredrhod/ai-visualizer | TODO: fill in | Upstream README states AGPL-3.0-or-later; retained LICENSE file is the AGPL version 3 text |
 | BareHands | https://github.com/jaredrhod/barehands | TODO: fill in | AGPL-3.0-or-later is stated in the upstream README; the retained LICENSE file is the AGPL version 3 text |
 | Fullstack Agent | https://github.com/jaredrhod/fullstack-agent | TODO: fill in | AGPL-3.0-or-later is stated in the upstream Windows launcher header; the retained LICENSE file is the AGPL version 3 text |
 | AI Memory Vault | https://github.com/jaredrhod/ai-memory-vault | TODO: fill in | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
@@ -29,6 +29,6 @@ Review the dated notices and changes in [Pull Request #1](https://github.com/Sam
 
 The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under AGPL-3.0-or-later. The portable helper includes an SPDX identifier. The upstream components remain subject to their retained component notices and license files.
 
-AI Memory Vault is separately licensed under CC BY-SA 4.0. The root AGPL license does not replace or override that separate license. AI Visualizer's exact upstream "or later" declaration remains a verification item.
+AI Memory Vault is separately licensed under CC BY-SA 4.0. The root AGPL license does not replace or override that separate license. The AI Visualizer upstream README states AGPL-3.0-or-later.
 
 This document is an attribution and provenance record, not legal advice. Preserve all original copyright and license notices. Verify third-party dependency licenses and source snapshot SHAs before redistributing a release.
