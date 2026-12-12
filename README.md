@@ -1,4 +1,4 @@
-# JARVIS — Personal AI Desktop Assistant
+# JARVIS | Personal AI Desktop Assistant
 
 ![JARVIS project cover](docs/assets/jarvis-cover-art.png)
 
@@ -7,133 +7,161 @@
 ![Project status: local prototype](https://img.shields.io/badge/status-local%20prototype-orange)
 ![Licensing: mixed by component](https://img.shields.io/badge/licensing-mixed%20by%20component-6C63FF)
 
-**JARVIS is a modular, voice-controlled desktop assistant for Windows.** Hold a key, speak, and a local speech pipeline passes your request to an AI agent; the response is streamed back and spoken through a local text-to-speech voice. The project brings together voice, model routing, visual companion interfaces, and memory-vault setup material.
+**JARVIS is my integration of Jared Rhodenizer's open-source voice-agent stack, using a zero-cost model route through Kilo's free tier. I patched Backtalk to send its Claude Agent SDK session through a local OmniRoute gateway. Speech recognition and text-to-speech run locally; model inference is hosted.** Free-model availability, limits, provider routing, and terms can change.
 
 This repository is an integration and project-assembly effort built around existing open-source components. It does **not** claim original authorship of the upstream Backtalk, AI Visualizer, BareHands, Fullstack Agent, or AI Memory Vault projects.
 
-## Demo
-
-[![JARVIS project cover — click to watch the recorded demo](docs/assets/jarvis-cover-art.png)](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)
-
-**[Watch the JARVIS demonstration on Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)** · [Open the project showcase](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/)
-
-The image above is the project's cover artwork, not a screenshot or a frame extracted from the recording. The Google Drive file must be shared as **Anyone with the link — Viewer** for public playback.
-
-## What it does
-
-- **Push-to-talk voice interaction:** Backtalk uses the Home key in the developer's local configuration.
-- **Speech recognition:** Faster-Whisper `small.en` is the configured local speech-to-text model.
-- **Agent session:** Backtalk uses the Claude Agent SDK to run a persistent agent session, stream responses, and connect spoken interaction with agent tools.
-- **Gateway-routed model:** a Backtalk extension passes the configured Anthropic-compatible gateway URL, token, and model into the SDK-spawned process. The developer's local route uses OmniRoute and the `jarvis-kilo` alias.
-- **Spoken responses:** Kokoro provides local text-to-speech; the configured voice is `bm_lewis`.
-- **Companion interfaces:** AI Visualizer and BareHands provide optional visual/workspace components. Their operation and wiring depend on each component's configuration.
-- **Memory setup material:** AI Memory Vault provides templates and setup documentation. The developer's personal Obsidian vault is not included.
-
 ## What I built vs. upstream
 
-### My integration work — Samyak Kothare
+### My contribution
 
-The main custom engineering contribution in this repository is adapting Backtalk's agent startup/configuration path to work with a local OmniRoute gateway.
+- I patched Backtalk's configuration and agent startup code to route the Claude Code CLI subprocess through my local OmniRoute gateway.
+- I configured and manually tested my own OmniRoute model route, using the local alias `jarvis-kilo` and Kilo's free-model route.
+- I assembled the reviewed upstream source snapshots, added a portable Obsidian setup helper, and prepared the repository documentation and GitHub Pages showcase.
 
-**1. Gateway environment propagation — `backtalk/backtalk/brain.py`**
+The patch is deliberately small and limited to two upstream Backtalk files.
 
-- Added `_gateway_env(model)` to build the environment passed to the Claude Agent SDK subprocess.
-- When the gateway is enabled, it reads the credential from the configured environment-variable name (default: `ANTHROPIC_AUTH_TOKEN`) at connection time.
-- Passes `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_MODEL` to the spawned process.
-- Does not store the token value in the repository or configuration file.
-- Fails immediately with a clear error when the gateway is enabled but its base URL or token is missing, rather than silently appearing to start against an unintended backend.
+**Gateway environment propagation** in `backtalk/backtalk/brain.py`:
 
-**2. Gateway model selection — `backtalk/backtalk/config.py`**
+- I added `_gateway_env(model)` to prepare the environment for the Claude Code CLI process spawned by the Claude Agent SDK.
+- When the gateway is enabled, the helper reads the token at connection time from the environment variable named by `gateway.auth_token_env`. The default name is `ANTHROPIC_AUTH_TOKEN`.
+- It passes `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_MODEL` through `ClaudeAgentOptions(env=...)`.
+- The token value is not stored in the repository or in the example configuration.
+- If the gateway is enabled but its base URL or token is missing, the helper raises `RuntimeError` instead of silently starting as though the intended gateway were available.
 
-- Added an optional `gateway` configuration block.
-- Added `gateway.model` and `gateway.deep_model` overrides.
-- This addresses model-selection precedence: the SDK's explicit `options.model` is passed to the CLI as a model argument and can take precedence over `ANTHROPIC_MODEL` from the process environment. The configured gateway model therefore also needs to be selected in Backtalk's application configuration.
+**Gateway model selection** in `backtalk/backtalk/config.py`:
 
-**3. Local integration and validation**
+- I added an optional `gateway` configuration block.
+- When enabled, `gateway.model` and `gateway.deep_model` override Backtalk's normal and deep model selections.
+- This configuration-level override is the decisive model-selection fix. The SDK passes `options.model` to the CLI as `--model`, and Claude Code gives the startup `--model` argument higher priority than `ANTHROPIC_MODEL`.
+- The `ANTHROPIC_MODEL` value also passed by `_gateway_env()` matches the selected model. It is consistent redundancy, not the decisive override.
+- `ANTHROPIC_BASE_URL` controls where requests are sent; it does not select which model answers them.
 
-- Configured the local OmniRoute endpoint at `http://localhost:20128`.
-- Configured the local model alias `jarvis-kilo` for both the normal and deep model slots.
-- Tested a model response through the alias and checked the corresponding successful request in OmniRoute logs.
-- Tested a local file-reading request.
-- Reported successful voice interaction through Backtalk after the gateway configuration was applied.
-
-**4. Repository and publishing work**
-
-- Assembled the five upstream component source trees into one public repository while preserving the component folders and their license notices.
-- Kept the original local project and upstream Git repositories separate from the publishing staging clone.
-- Added a portable Obsidian vault-registration helper that requires an explicit `JARVIS_VAULT_PATH` instead of embedding a machine-specific private path.
-- Added this project documentation, the static showcase, and the Pages deployment workflow.
+See the official [Claude Code model configuration documentation](https://code.claude.com/docs/en/model-config) for model-selection precedence and gateway behavior.
 
 ### Upstream projects and attribution
 
-The following are existing upstream projects, not software originally authored in this repository. Their upstream repositories are published under [Jared Rhodenizer's `jaredrhod` GitHub account](https://github.com/jaredrhod). Original copyright notices, component documentation, and license files are retained.
+The following components are existing projects maintained by [Jared Rhodenizer](https://github.com/jaredrhod). I retain their source files, original copyright notices, component documentation, and license files. I do not claim to have created these projects.
 
-| Component | Role in this project | Upstream |
+| Component | Role in my setup | Upstream repository |
 |---|---|---|
 | Backtalk | Voice input/output and Claude Agent SDK session | [jaredrhod/backtalk](https://github.com/jaredrhod/backtalk) |
-| AI Visualizer | Browser-based assistant faces driven by a signal bus | [jaredrhod/ai-visualizer](https://github.com/jaredrhod/ai-visualizer) |
+| AI Visualizer | Browser-based assistant faces driven by a file-based signal bus | [jaredrhod/ai-visualizer](https://github.com/jaredrhod/ai-visualizer) |
 | BareHands | Webcam-based hand-tracked workspace | [jaredrhod/barehands](https://github.com/jaredrhod/barehands) |
 | Fullstack Agent | Setup/orchestration guides and component launcher | [jaredrhod/fullstack-agent](https://github.com/jaredrhod/fullstack-agent) |
 | AI Memory Vault | Memory-vault documentation and templates | [jaredrhod/ai-memory-vault](https://github.com/jaredrhod/ai-memory-vault) |
 
-See [UPSTREAMS.md](UPSTREAMS.md) for the component-by-component attribution and license summary. The upstream projects and their authors retain their original rights and notices.
+See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance, modification notices, and component licensing notes.
+
+### Third-party dependencies and services
+
+I use or document the following third-party software and services. The license column is intentionally marked for verification against the exact version and package used; I am not guessing licenses here.
+
+| Dependency or service | Purpose | Project link | License |
+|---|---|---|---|
+| Claude Code and Claude Agent SDK | Agent CLI and SDK process integration | [Claude Code](https://code.claude.com/docs/en/overview) · [Python SDK](https://github.com/anthropics/claude-agent-sdk-python) | Verify |
+| OmniRoute | Local multi-provider model gateway | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | Verify |
+| Kilo Gateway | Hosted model inference, including free-model routing | [Kilo Gateway docs](https://kilo.ai/docs/gateway/models-and-providers) | Verify |
+| Faster-Whisper | Local speech recognition | [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Verify |
+| Kokoro | Local text-to-speech | [hexgrad/kokoro](https://github.com/hexgrad/kokoro) | Verify |
+| MediaPipe | Hand tracking used by BareHands | [Google AI Edge MediaPipe](https://github.com/google-ai-edge/mediapipe) | Verify |
+| three.js | 3D rendering used by BareHands | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Verify |
+| Obsidian (optional) | Local notes and memory-vault interface | [Obsidian](https://obsidian.md/) | Verify |
+
+BareHands' own README credits Google MediaPipe and three.js. The table above is a dependency pointer, not a completed third-party license audit.
+
+## Demo
+
+**[Watch my JARVIS demonstration on Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)** · [Open the project showcase](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/)
+
+The cover image at the top of this README is project artwork, not a screenshot or a frame from the recording. The Drive video must be shared as **Anyone with the link - Viewer** for public playback.
+
+<!-- NEEDS MY INPUT: Confirm whether the cover artwork was AI-generated. Do not label it as AI-generated unless confirmed. -->
+<!-- NEEDS MY INPUT: Add a genuine, redacted screenshot or GIF from the running application here. Do not use the cover artwork as a substitute. -->
+
+- [ ] Add a real screenshot or GIF of the running JARVIS voice interface.
+- [ ] Add a real AI Visualizer screenshot, if available.
+- [ ] Add a BareHands screenshot only if I have demonstrated that component in my own setup.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    U([User]) -->|Hold Home and speak| B[Backtalk voice interface]
-    B -->|Audio input| STT[Faster-Whisper small.en]
-    STT -->|Transcribed request| SDK[Claude Agent SDK / WarmBrain]
-    SDK -->|ANTHROPIC_BASE_URL / TOKEN / MODEL| OR[OmniRoute local gateway]
-    OR -->|Configured alias: jarvis-kilo| K[Kilo Free route]
-    K -->|Model response| SDK
-    SDK -->|Streamed response text| B
-    B -->|Text-to-speech| TTS[Kokoro bm_lewis]
+    U([User holds Home and speaks]) --> B[Backtalk ears and mouth]
+    B --> STT[Faster-Whisper local STT]
+    STT --> WB[WarmBrain in Claude Agent SDK]
+    WB -->|Spawns process and passes env| CLI[Claude Code CLI subprocess]
+    CLI -->|Request with configured model alias| OR[OmniRoute localhost 20128]
+    OR -->|Routes selected combo| K[Kilo hosted free-model route]
+    K -->|Model response| OR
+    OR --> CLI
+    CLI -->|Stream events| WB
+    WB -->|Completed sentences as they arrive| B
+    B --> TTS[Kokoro local TTS]
     TTS --> S([Speakers])
 
-    B -. optional state signals .-> V[AI Visualizer]
-    B -. optional workspace integration .-> H[BareHands]
-    MV[AI Memory Vault templates] -. setup material .-> O[User's Obsidian vault]
-    O -. private local context .-> A[Agent workspace]
+    CLI -->|Tool request| GATE[Backtalk spoken permission gate]
+    GATE -->|Approved| TOOLS[Agent tools in dedicated agent_dir]
+    TOOLS -->|Tool result| CLI
+    GATE -->|Denied or timed out| CLI
+
+    DIR[Dedicated agent_dir with CLAUDE.md] -->|CLAUDE.md defines identity| WB
+    B -. signals_dir file bus .-> V[AI Visualizer]
+    B -. barehands_state_dir state files .-> R[BareHands ring]
+    TOOLS -. agent scripts drive board .-> BH[BareHands board]
+    MVT[AI Memory Vault templates] -. optional setup .-> OV[Optional Obsidian vault]
+    OV -. accessible only through extra_dirs .-> WB
 ```
 
-**Scope note:** the diagram shows the intended high-level component relationships. Companion interfaces and memory/context wiring require local configuration. The developer's own memory vault is excluded from this public repository.
+Solid arrows show the main voice and agent request path. Dotted arrows show optional, configuration-dependent integrations. The Claude Agent SDK spawns the Claude Code CLI subprocess; the CLI sends inference requests to OmniRoute. The SDK does not call OmniRoute directly. The BareHands board is driven by agent scripts; the `barehands_state_dir` connection is for its state-driven ring.
 
-## Engineering challenges solved
+## Engineering challenges I addressed
 
-### Environment variables do not automatically override an explicit SDK model
+### Model selection and environment-variable precedence
 
-The SDK is configured with an explicit `options.model`. That model selection is passed to the CLI and can win over an environment-only model setting. The integration therefore applies the gateway's normal/deep model values in Backtalk's configuration loader and supplies the gateway environment at SDK startup.
+The Claude Agent SDK spawns the Claude Code CLI as a subprocess. Backtalk passes the environment supplied in `ClaudeAgentOptions(env=...)` to that child process. The child CLI then sends inference requests to the configured gateway.
 
-### Avoiding silent fallback when gateway credentials are missing
+Claude Code's documented priority order puts a startup `--model` argument above the `ANTHROPIC_MODEL` environment variable. Since the SDK receives `options.model` and passes it to the CLI, changing only `ANTHROPIC_MODEL` was not sufficient.
 
-An enabled gateway without a usable URL or token is a configuration error. `_gateway_env()` raises a clear `RuntimeError` instead of letting the voice process continue as though it had connected to the intended backend.
+The decisive change is in `config.load()`: when the gateway is enabled, it assigns `gateway.model` and `gateway.deep_model` to Backtalk's actual model configuration. That means the SDK receives the gateway alias as its explicit model. `_gateway_env()` also sets `ANTHROPIC_MODEL` to the same value for consistency. The base URL determines the destination, not the model selection. See [Claude Code model configuration](https://code.claude.com/docs/en/model-config).
 
-### Keeping secrets out of source control
+### Fail-fast gateway configuration
 
-The token is read from an environment variable when the session starts. The repository contains the variable name and configuration structure, not the credential value. Local runtime configuration and personal memory remain outside the published source.
+An enabled gateway without a base URL or token is a configuration error. I made `_gateway_env()` raise a clear `RuntimeError` in that case. This prevents a missing setting from being mistaken for a successful connection to the intended route.
 
-## Local configuration reference
+### Token handling
 
-The developer's tested local setup used:
+The token is an **OmniRoute endpoint key**, not an Anthropic API key. Backtalk reads it from the environment variable named by `gateway.auth_token_env` at connection time. I do not store the token value in the repository or configuration examples.
 
-| Setting | Value |
-|---|---|
-| Operating system | Windows |
-| Push-to-talk key | `home` |
-| Speech recognition | Faster-Whisper `small.en` |
-| STT compute | `auto` device, `int8` compute |
-| Speech output | Kokoro `bm_lewis` |
-| Gateway | `http://localhost:20128` |
-| Model alias | `jarvis-kilo` |
-| Credential variable name | `ANTHROPIC_AUTH_TOKEN` |
+### Free hosted inference and privacy
 
-The following is an **illustrative local configuration fragment**, not a complete installation file. Replace the agent directory with your own path and keep the token outside JSON and source control:
+My tested alias, `jarvis-kilo`, is a local OmniRoute configuration. It is not a universal alias supplied by this repository. Anyone reproducing the setup must configure their own OmniRoute provider/combo and use that combo's exact model name.
+
+Kilo's free-model lineup changes, and the current documentation describes a limit of 200 free-model requests per hour per IP. Kilo also warns that Auto Free may route prompts and outputs to providers that log them and use them to improve their services. I therefore do not treat this route as suitable for confidential or personal data. Check the current [Kilo free-model guidance](https://kilo.ai/docs/getting-started/using-kilo-for-free), [model catalog](https://kilo.ai/docs/gateway/models-and-providers), and [rate-limit documentation](https://kilo.ai/docs/gateway/usage-and-billing) before relying on it.
+
+## Quick start and current limitations
+
+This repository is a combined source snapshot and project showcase. It is **not yet a verified one-command installer for a clean Windows machine**.
+
+### Prerequisites
+
+- Windows 11 is the only environment I have tested.
+- Install `uv` and make sure it is available on the PowerShell `PATH`.
+- Have a working microphone and an internet connection. The voice runtime uses local speech and TTS models, but model inference is hosted through the configured gateway.
+- For BareHands only, have a webcam and Chrome. BareHands loads MediaPipe and three.js from CDNs, so the first use needs internet access.
+- Complete the component setup guides and create your own untracked Backtalk configuration before launching.
+
+### Configure your own gateway
+
+The alias `jarvis-kilo` belongs to my local OmniRoute setup. Create your own provider/combo in OmniRoute and substitute its exact model alias. Do not assume my alias or a particular Kilo model is available to you.
+
+In your local Backtalk configuration, use a dedicated agent folder and your own gateway values. Do not use `~` for `agent_dir`; that defaults to the whole home folder. Keep the endpoint key out of JSON files and source control.
+
+Example configuration fragment:
 
 ```json
 {
-  "agent_dir": "<path-to-your-agent-folder>",
+  "agent_dir": "C:/path/to/a/dedicated-agent-folder",
   "name": "JARVIS",
   "ptt_key": "home",
   "voice": "bm_lewis",
@@ -141,86 +169,63 @@ The following is an **illustrative local configuration fragment**, not a complet
   "gateway": {
     "enabled": true,
     "base_url": "http://localhost:20128",
-    "model": "jarvis-kilo",
-    "deep_model": "jarvis-kilo",
+    "model": "your-own-OmniRoute-combo-alias",
+    "deep_model": "your-own-OmniRoute-combo-alias",
     "auth_token_env": "ANTHROPIC_AUTH_TOKEN"
   }
 }
 ```
 
-Set `ANTHROPIC_AUTH_TOKEN` in your local Windows environment or launch environment. Do not put its value in `backtalk.json`, commit it, or share it in screenshots.
+In the PowerShell session used to launch JARVIS, set the environment variable to your **OmniRoute endpoint key**:
 
-## Getting started and current limitations
+```powershell
+$env:ANTHROPIC_AUTH_TOKEN = "<your-OmniRoute-endpoint-key>"
+```
 
-This repository is a combined source snapshot and showcase, **not yet a verified one-command installer for a clean Windows machine**.
+This sets the variable for that PowerShell process and its child processes. Do not replace the placeholder with a real token in a tracked file, screenshot, issue, or chat message.
 
-For setup details, start with the component guides:
+### Launch the voice and face
 
-- [Fullstack Agent setup guide](fullstack-agent/fullstack-agent.md)
-- [Backtalk installation and Windows notes](backtalk/README.md)
-- [AI Visualizer guide](ai-visualizer/README.md)
-- [BareHands guide](barehands/README.md)
-- [AI Memory Vault guide](ai-memory-vault/README.md)
-
-After the components and their dependencies/configuration have been set up, the bundled Windows launcher is `fullstack-agent/start.bat`. Its `voice` argument starts the voice and face path without the BareHands window:
+After completing the component setup guides and configuring Backtalk, run this from the repository root:
 
 ```powershell
 .\fullstack-agent\start.bat voice
 ```
 
-This launcher expects the component dependencies and local configuration to be ready; it is not a substitute for the setup guides. A clean-machine installation has not yet been independently tested.
+The `voice` option starts Backtalk and the AI Visualizer face. It does not start the BareHands board. The batch file runs `uv sync --inexact` itself before launching `uv run python -m backtalk.main`. The first run may download a few hundred MB of packages. You still need to install `uv` beforehand.
 
-### Manual checks completed on the developer's machine
+The default launcher without the `voice` argument also attempts to start BareHands when its folder is present. BareHands needs a webcam and Chrome.
 
-- A Claude Code request returned the expected test response using the `jarvis-kilo` alias.
-- OmniRoute logs showed a successful request through the configured Kilo Free / Kilo Auto Free route.
-- A local file-reading test succeeded.
-- Backtalk's normal and deep model configuration were set to `jarvis-kilo`.
-- The developer reported successful voice interaction after the gateway changes.
+For detailed setup, read the [Fullstack Agent setup guide](fullstack-agent/fullstack-agent.md), [Backtalk guide](backtalk/README.md), [AI Visualizer guide](ai-visualizer/README.md), [BareHands guide](barehands/README.md), and [AI Memory Vault guide](ai-memory-vault/README.md).
 
-These are manual local checks, not an automated test suite or a guarantee that every optional component works on every machine. The availability and terms of third-party free model routes can also change.
+### Known limitations
 
-### Screenshots
+- I have tested the setup on Windows 11 only.
+- I have not verified a clean-machine installation.
+- There is no automated integration test suite yet.
+- Kilo's free models have request limits, provider-specific terms, and a changing lineup. A free route is not a guarantee of permanent availability or privacy.
+- Claude Code may assume a default context window for an unrecognized model alias such as `jarvis-kilo`. If the assumed context window does not match the routed model, review `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `CLAUDE_CODE_MAX_CONTEXT_TOKENS` as tuning options. See [Claude Code model configuration](https://code.claude.com/docs/en/model-config).
+- I have not verified public Google Drive playback in a signed-out or incognito browser session.
+- The local alias and OmniRoute combo described here are mine. Other users must configure their own route and inspect OmniRoute logs to confirm the model name and cost for each request.
 
-Genuine screenshots of the running application are still to be added. The cover art at the top is project artwork, not a screenshot.
+### Manual checks completed
 
-<!-- Add genuine, redacted screenshots when available. Suggested paths:
-     docs/assets/screenshots/01-voice-interface.png
-     docs/assets/screenshots/02-visualizer.png
-     docs/assets/screenshots/03-barehands-workspace.png
--->
+Manually verified on Windows 11: model round-trip via the alias, matching OmniRoute log entry, local file read, and a spoken voice turn. No automated tests yet.
 
-- [ ] Voice interface screenshot
-- [ ] AI Visualizer screenshot
-- [ ] BareHands workspace screenshot (only if demonstrated in the developer's setup)
+## Configuration and safety
 
-## Repository layout
+Backtalk gives the AI agent access to tools on the machine. The exact files and actions it can reach depend on `agent_dir`, `extra_dirs`, the installed tools, and the permission mode.
 
-```text
-.
-├── ai-memory-vault/          # Upstream memory templates and documentation
-├── ai-visualizer/            # Upstream visualizer component
-├── backtalk/                 # Upstream voice component + gateway integration
-├── barehands/                # Upstream hand-tracked workspace
-├── fullstack-agent/          # Upstream setup and launcher component
-├── docs/
-│   ├── assets/
-│   │   └── jarvis-cover-art.png
-│   └── index.html            # GitHub Pages showcase
-├── scripts/
-│   └── setup_obsidian_vault.py
-├── .github/workflows/
-│   └── pages.yml
-├── LICENSE
-├── SECURITY.md
-├── UPSTREAMS.md
-├── PUBLISH-GUIDE.md
-└── README.md
-```
+- The default `permission_mode` is `ask`. Gated actions are described aloud and require an exact affirmative response. Other responses deny the action, and silence for about 75 seconds also denies it.
+- `bypassPermissions` auto-approves tool actions. I discourage using it for normal operation.
+- Set `agent_dir` to a dedicated project/agent folder. Never leave it as `~`, which means the entire home directory.
+- Review every entry in `extra_dirs`. Each one gives the agent additional folder access.
+- Kilo Auto Free may route prompts and outputs to providers that log them and use them to improve services. Do not point the agent at private folders or send personal, confidential, or sensitive material through this route.
+- Verify each request in OmniRoute logs and check the selected model and cost. Do not assume that every model in a changing free catalog has identical terms.
 
 ## Security and privacy
 
-The public repository intentionally excludes the developer's personal Obsidian vault (`Sam's Memory`), local `.claude` worktree/settings, private notes, local credentials, and runtime backups.
+I intentionally excluded private personal notes, local credentials, private runtime configuration, and unredacted local logs from this repository.
 
 Before publishing future changes:
 
@@ -234,26 +239,39 @@ See [SECURITY.md](SECURITY.md) and [PUBLISH-GUIDE.md](PUBLISH-GUIDE.md).
 
 ## Licensing
 
-This repository is an **aggregate of separately licensed upstream components**. It does not relicense all included material under one blanket license.
+This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my own project-authored helper, documentation, showcase, and workflow materials under **AGPL-3.0-or-later**, as declared for this project. The portable helper also carries an SPDX identifier.
 
-- Backtalk, AI Visualizer, BareHands, and Fullstack Agent declare **GNU AGPL-3.0-or-later** upstream.
-- AI Memory Vault declares **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
-- Original component license files and copyright notices are retained.
-- The modified Backtalk files carry separate modification notices identifying the changes and date.
+For upstream components, I retain the original notices and component license files:
 
-See [LICENSE](LICENSE), [UPSTREAMS.md](UPSTREAMS.md), and the individual component license files. Review the applicable terms before redistributing modifications.
+- Backtalk, Fullstack Agent, and BareHands source notices I checked state **AGPL-3.0-or-later**.
+- AI Visualizer includes an AGPL version 3 license text; its exact upstream "or later" declaration still needs verification.
+- AI Memory Vault is separately licensed under **CC BY-SA 4.0**. The root AGPL license does not replace that license.
+
+See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance and modification details. Verify the license terms of third-party dependencies before redistribution.
 
 ## Roadmap
 
-- [x] Assemble the reviewed upstream component source snapshot.
-- [x] Add the OmniRoute gateway environment and model-configuration integration to Backtalk.
-- [x] Test the configured model route and voice interaction on the developer's machine.
+- [x] Assemble the reviewed upstream component source snapshots.
+- [x] Add the OmniRoute gateway environment and model-configuration patch to Backtalk.
+- [x] Manually verify a model round-trip, matching gateway log, local file read, and spoken voice turn on Windows 11.
 - [x] Publish the repository and deploy the GitHub Pages showcase.
-- [x] Embed the Google Drive demonstration.
-- [ ] Add genuine screenshots of the running application.
+- [x] Link the Google Drive demonstration.
 - [ ] Verify the Drive video from a signed-out/public visitor view.
-- [ ] Document a reproducible clean-Windows installation.
+- [ ] Add genuine screenshots or a GIF of the running application.
+- [ ] Confirm whether the cover artwork is AI-generated.
+- [ ] Record upstream snapshot commit SHAs in UPSTREAMS.md.
+- [ ] Verify third-party dependency licenses and AI Visualizer's exact "or later" declaration.
+- [ ] Confirm the original component folders contain no other unreviewed modifications.
+- [ ] Document and test a reproducible clean-Windows installation.
 - [ ] Add repeatable automated or scripted integration checks.
+
+## Skills demonstrated
+
+Async Python, Claude Agent SDK integration, LLM gateway routing, environment-based secret handling, open-source license attribution, GitHub Actions, and GitHub Pages.
+
+## Contact
+
+LinkedIn: TODO: add my LinkedIn profile URL.
 
 ## Links
 
