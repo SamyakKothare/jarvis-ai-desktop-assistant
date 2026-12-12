@@ -294,7 +294,7 @@ Async Python, Claude Agent SDK integration, LLM gateway routing, environment-bas
 
 ## Contact
 
-LinkedIn: TODO: add my LinkedIn profile URL.
+LinkedIn: [Samyak Kothare](https://www.linkedin.com/in/samyak-kothare/).
 
 ## Links
 
