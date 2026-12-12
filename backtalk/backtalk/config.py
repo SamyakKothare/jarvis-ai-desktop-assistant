@@ -19,6 +19,7 @@
 # Modification notice: Modified by Samyak Kothare on 11 December 2026.
 # Changes: Added optional OmniRoute gateway configuration and normal/deep
 # model overrides to align Claude Agent SDK model selection with the gateway.
+# Modifications Copyright (C) 2026 Samyak Kothare, licensed under the same AGPL-3.0-or-later terms.
 """Configuration — backtalk.json in the repo root, merged over defaults.
 
 backtalk deliberately owns NO personality. Your agent's identity lives in
