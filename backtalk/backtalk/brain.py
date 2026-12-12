@@ -15,6 +15,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Modification notice: Modified by Samyak Kothare on 11 December 2026.
+# Changes: Added optional OmniRoute gateway environment propagation for the
+# Claude Agent SDK subprocess, including token lookup and fail-fast validation.
 """The warm brain — a persistent Claude session via the Agent SDK,
 streaming.
 

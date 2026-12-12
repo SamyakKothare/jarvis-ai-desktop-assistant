@@ -15,6 +15,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Modification notice: Modified by Samyak Kothare on 11 December 2026.
+# Changes: Added optional OmniRoute gateway configuration and normal/deep
+# model overrides to align Claude Agent SDK model selection with the gateway.
 """Configuration — backtalk.json in the repo root, merged over defaults.
 
 backtalk deliberately owns NO personality. Your agent's identity lives in
