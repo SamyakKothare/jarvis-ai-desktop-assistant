@@ -223,6 +223,30 @@ Backtalk gives the AI agent access to tools on the machine. The exact files and 
 - Kilo Auto Free may route prompts and outputs to providers that log them and use them to improve services. Do not point the agent at private folders or send personal, confidential, or sensitive material through this route.
 - Verify each request in OmniRoute logs and check the selected model and cost. Do not assume that every model in a changing free catalog has identical terms.
 
+## Repository layout
+
+```text
+.
+├── ai-memory-vault/          # Upstream memory-vault templates and documentation
+├── ai-visualizer/            # Upstream visualizer component
+├── backtalk/                 # Upstream voice component and gateway patch
+├── barehands/                # Upstream hand-tracked workspace
+├── fullstack-agent/          # Upstream setup and launcher component
+├── docs/
+│   ├── assets/
+│   │   └── jarvis-cover-art.png
+│   └── index.html            # GitHub Pages showcase
+├── scripts/
+│   └── setup_obsidian_vault.py
+├── .github/workflows/
+│   └── pages.yml
+├── LICENSE
+├── PUBLISH-GUIDE.md
+├── SECURITY.md
+├── UPSTREAMS.md
+└── README.md
+```
+
 ## Security and privacy
 
 I intentionally excluded private personal notes, local credentials, private runtime configuration, and unredacted local logs from this repository.
@@ -239,7 +263,7 @@ See [SECURITY.md](SECURITY.md) and [PUBLISH-GUIDE.md](PUBLISH-GUIDE.md).
 
 ## Licensing
 
-This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my own project-authored helper, documentation, showcase, and workflow materials under **AGPL-3.0-or-later**, as declared for this project. The portable helper also carries an SPDX identifier.
+This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under **AGPL-3.0-or-later**. The portable helper also carries an SPDX identifier.
 
 For upstream components, I retain the original notices and component license files:
 
