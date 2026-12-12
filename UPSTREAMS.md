@@ -27,7 +27,7 @@ Review the dated notices and changes in [Pull Request #1](https://github.com/Sam
 
 ## Project-authored files and licensing
 
-The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored helper, documentation, showcase, and workflow materials under AGPL-3.0-or-later. The portable helper includes an SPDX identifier. The upstream components remain subject to their retained component notices and license files.
+The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under AGPL-3.0-or-later. The portable helper includes an SPDX identifier. The upstream components remain subject to their retained component notices and license files.
 
 AI Memory Vault is separately licensed under CC BY-SA 4.0. The root AGPL license does not replace or override that separate license. AI Visualizer's exact upstream "or later" declaration remains a verification item.
 
