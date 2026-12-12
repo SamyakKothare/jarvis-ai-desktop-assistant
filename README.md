@@ -55,20 +55,21 @@ See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance, modification notices, 
 
 ### Third-party dependencies and services
 
-I use or document the following third-party software and services. The license column is intentionally marked for verification against the exact version and package used; I am not guessing licenses here.
+I use or document the following third-party software and services. The table identifies the published license or terms for each referenced project/service. It is a source-level reference, not a complete audit of transitive packages, downloaded model weights, or every provider behind a hosted route.
 
 | Dependency or service | Purpose | Project link | License |
 |---|---|---|---|
-| Claude Code and Claude Agent SDK | Agent CLI and SDK process integration | [Claude Code](https://code.claude.com/docs/en/overview) · [Python SDK](https://github.com/anthropics/claude-agent-sdk-python) | Verify |
-| OmniRoute | Local multi-provider model gateway | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | Verify |
-| Kilo Gateway | Hosted model inference, including free-model routing | [Kilo Gateway docs](https://kilo.ai/docs/gateway/models-and-providers) | Verify |
-| Faster-Whisper | Local speech recognition | [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Verify |
-| Kokoro | Local text-to-speech | [hexgrad/kokoro](https://github.com/hexgrad/kokoro) | Verify |
-| MediaPipe | Hand tracking used by BareHands | [Google AI Edge MediaPipe](https://github.com/google-ai-edge/mediapipe) | Verify |
-| three.js | 3D rendering used by BareHands | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Verify |
-| Obsidian (optional) | Local notes and memory-vault interface | [Obsidian](https://obsidian.md/) | Verify |
+| Claude Code CLI | Agent runtime launched by the SDK | [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) | Proprietary software; Anthropic Terms of Service apply |
+| Claude Agent SDK for Python | Python integration library | [SDK repository](https://github.com/anthropics/claude-agent-sdk-python) · [MIT license](https://github.com/anthropics/claude-agent-sdk-python/blob/main/LICENSE) | MIT |
+| OmniRoute | Local multi-provider model gateway | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) · [MIT license](https://github.com/cheaper-inference/OmniRoute/blob/main/LICENSE) | MIT |
+| Kilo Gateway | Hosted model inference and free-model routing | [Gateway documentation](https://kilo.ai/docs/gateway/models-and-providers) | Hosted service; Kilo and underlying provider terms apply |
+| Faster-Whisper | Local speech recognition | [Project](https://github.com/SYSTRAN/faster-whisper) · [MIT license](https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE) | MIT |
+| Kokoro | Local text-to-speech package | [Project](https://github.com/hexgrad/kokoro) · [Apache-2.0 license](https://github.com/hexgrad/kokoro/blob/main/LICENSE) | Apache-2.0 for the package; verify separate model-asset terms |
+| MediaPipe | Hand tracking used by BareHands | [Project](https://github.com/google-ai-edge/mediapipe) · [Apache-2.0 license](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE) | Apache-2.0 |
+| three.js | 3D rendering used by BareHands | [Project](https://github.com/mrdoob/three.js) · [MIT license](https://github.com/mrdoob/three.js/blob/dev/LICENSE) | MIT |
+| Obsidian (optional) | Local notes and memory-vault interface | [Obsidian](https://obsidian.md/) · [Terms of Service](https://obsidian.md/terms) | Proprietary software; governed by Obsidian terms |
 
-BareHands' own README credits Google MediaPipe and three.js. The table above is a dependency pointer, not a completed third-party license audit.
+BareHands' own README credits Google MediaPipe and three.js. For hosted model inference, the terms of the selected Kilo route and its underlying provider also apply.
 
 ## Demo
 
@@ -76,8 +77,6 @@ BareHands' own README credits Google MediaPipe and three.js. The table above is 
 
 The cover image at the top of this README is project artwork, not a screenshot or a frame from the recording. The Drive video must be shared as **Anyone with the link - Viewer** for public playback.
 
-<!-- NEEDS MY INPUT: Confirm whether the cover artwork was AI-generated. Do not label it as AI-generated unless confirmed. -->
-<!-- NEEDS MY INPUT: Add a genuine, redacted screenshot or GIF from the running application here. Do not use the cover artwork as a substitute. -->
 
 - [ ] Add a real screenshot or GIF of the running JARVIS voice interface.
 - [ ] Add a real AI Visualizer screenshot, if available.
@@ -205,7 +204,7 @@ For detailed setup, read the [Fullstack Agent setup guide](fullstack-agent/fulls
 - There is no automated integration test suite yet.
 - Kilo's free models have request limits, provider-specific terms, and a changing lineup. A free route is not a guarantee of permanent availability or privacy.
 - Claude Code may assume a default context window for an unrecognized model alias such as `jarvis-kilo`. If the assumed context window does not match the routed model, review `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `CLAUDE_CODE_MAX_CONTEXT_TOKENS` as tuning options. See [Claude Code model configuration](https://code.claude.com/docs/en/model-config).
-- I have not verified public Google Drive playback in a signed-out or incognito browser session.
+- I verified that the Google Drive demo link opens in a private browser tab without signing in.
 - The local alias and OmniRoute combo described here are mine. Other users must configure their own route and inspect OmniRoute logs to confirm the model name and cost for each request.
 
 ### Manual checks completed
@@ -268,7 +267,7 @@ This repository aggregates separately licensed upstream components. The root [LI
 For upstream components, I retain the original notices and component license files:
 
 - Backtalk, Fullstack Agent, and BareHands source notices I checked state **AGPL-3.0-or-later**.
-- AI Visualizer includes an AGPL version 3 license text; its exact upstream "or later" declaration still needs verification.
+- AI Visualizer's upstream README states **AGPL-3.0-or-later**; its retained LICENSE file contains the AGPL version 3 text.
 - AI Memory Vault is separately licensed under **CC BY-SA 4.0**. The root AGPL license does not replace that license.
 
 See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance and modification details. Verify the license terms of third-party dependencies before redistribution.
@@ -280,11 +279,12 @@ See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance and modification detail
 - [x] Manually verify a model round-trip, matching gateway log, local file read, and spoken voice turn on Windows 11.
 - [x] Publish the repository and deploy the GitHub Pages showcase.
 - [x] Link the Google Drive demonstration.
-- [ ] Verify the Drive video from a signed-out/public visitor view.
+- [x] Verify that the Google Drive demo link opens in a private browser tab without signing in.
 - [ ] Add genuine screenshots or a GIF of the running application.
 - [ ] Confirm whether the cover artwork is AI-generated.
 - [ ] Record upstream snapshot commit SHAs in UPSTREAMS.md.
-- [ ] Verify third-party dependency licenses and AI Visualizer's exact "or later" declaration.
+- [x] Record the upstream README's AI Visualizer AGPL-3.0-or-later declaration.
+- [x] Record published licenses/terms for the referenced third-party projects and services, with separate model-asset and provider terms noted.
 - [ ] Confirm the original component folders contain no other unreviewed modifications.
 - [ ] Document and test a reproducible clean-Windows installation.
 - [ ] Add repeatable automated or scripted integration checks.
