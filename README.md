@@ -75,7 +75,7 @@ BareHands' own README credits Google MediaPipe and three.js. For hosted model in
 
 **[Watch my JARVIS demonstration on Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)** · [Open the project showcase](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/)
 
-The cover image at the top of this README is project artwork, not a screenshot or a frame from the recording. The Drive video must be shared as **Anyone with the link - Viewer** for public playback.
+The cover image at the top of this README is project artwork, not a screenshot or a frame from the recording. The Google Drive demo link has been verified to open in a private browser tab without signing in.
 
 
 - [ ] Add a real screenshot or GIF of the running JARVIS voice interface.
@@ -204,7 +204,6 @@ For detailed setup, read the [Fullstack Agent setup guide](fullstack-agent/fulls
 - There is no automated integration test suite yet.
 - Kilo's free models have request limits, provider-specific terms, and a changing lineup. A free route is not a guarantee of permanent availability or privacy.
 - Claude Code may assume a default context window for an unrecognized model alias such as `jarvis-kilo`. If the assumed context window does not match the routed model, review `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `CLAUDE_CODE_MAX_CONTEXT_TOKENS` as tuning options. See [Claude Code model configuration](https://code.claude.com/docs/en/model-config).
-- I verified that the Google Drive demo link opens in a private browser tab without signing in.
 - The local alias and OmniRoute combo described here are mine. Other users must configure their own route and inspect OmniRoute logs to confirm the model name and cost for each request.
 
 ### Manual checks completed
