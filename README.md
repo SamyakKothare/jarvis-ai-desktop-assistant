@@ -66,7 +66,7 @@ The main custom engineering contribution in this repository is adapting Backtalk
 
 ### Upstream projects and attribution
 
-The following are existing upstream projects, not software originally authored in this repository. Their upstream repositories are published under [Jared Rhodenzier's `jaredrhod` GitHub account](https://github.com/jaredrhod). Original copyright notices, component documentation, and license files are retained.
+The following are existing upstream projects, not software originally authored in this repository. Their upstream repositories are published under [Jared Rhodenizer's `jaredrhod` GitHub account](https://github.com/jaredrhod). Original copyright notices, component documentation, and license files are retained.
 
 | Component | Role in this project | Upstream |
 |---|---|---|
@@ -95,7 +95,7 @@ flowchart TD
     B -. optional state signals .-> V[AI Visualizer]
     B -. optional workspace integration .-> H[BareHands]
     MV[AI Memory Vault templates] -. setup material .-> O[User's Obsidian vault]
-    O -. private local context; not in this repo .-> A[Agent workspace]
+    O -. private local context .-> A[Agent workspace]
 ```
 
 **Scope note:** the diagram shows the intended high-level component relationships. Companion interfaces and memory/context wiring require local configuration. The developer's own memory vault is excluded from this public repository.
