@@ -17,8 +17,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Modification notice: Modified by Samyak Kothare on 11 December 2026.
-# Changes: Added optional OmniRoute gateway environment propagation for the
-# Claude Agent SDK subprocess, including token lookup and fail-fast validation.
+# Changes: Added optional OmniRoute gateway environment propagation, including
+# token lookup, fail-fast validation, and wiring via
+# ClaudeAgentOptions(env=_gateway_env(self.model)).
+# Modifications Copyright (C) 2026 Samyak Kothare, licensed under the same AGPL-3.0-or-later terms.
 """The warm brain — a persistent Claude session via the Agent SDK,
 streaming.
 
