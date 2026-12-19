@@ -53,34 +53,11 @@ The following components are existing projects maintained by [Jared Rhodenizer](
 
 See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance, modification notices, and component licensing notes.
 
-### Third-party dependencies and services
-
-I use or document the following third-party software and services. The table identifies the published license or terms for each referenced project/service. It is a source-level reference, not a complete audit of transitive packages, downloaded model weights, or every provider behind a hosted route.
-
-| Dependency or service | Purpose | Project link | License |
-|---|---|---|---|
-| Claude Code CLI | Agent runtime launched by the SDK | [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) | Proprietary software; Anthropic Terms of Service apply |
-| Claude Agent SDK for Python | Python integration library | [SDK repository](https://github.com/anthropics/claude-agent-sdk-python) · [MIT license](https://github.com/anthropics/claude-agent-sdk-python/blob/main/LICENSE) | MIT |
-| OmniRoute | Local multi-provider model gateway | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) · [MIT license](https://github.com/cheaper-inference/OmniRoute/blob/main/LICENSE) | MIT |
-| Kilo Gateway | Hosted model inference and free-model routing | [Gateway documentation](https://kilo.ai/docs/gateway/models-and-providers) | Hosted service; Kilo and underlying provider terms apply |
-| Faster-Whisper | Local speech recognition | [Project](https://github.com/SYSTRAN/faster-whisper) · [MIT license](https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE) | MIT |
-| Kokoro | Local text-to-speech package | [Project](https://github.com/hexgrad/kokoro) · [Apache-2.0 license](https://github.com/hexgrad/kokoro/blob/main/LICENSE) | Apache-2.0 for the package; verify separate model-asset terms |
-| MediaPipe | Hand tracking used by BareHands | [Project](https://github.com/google-ai-edge/mediapipe) · [Apache-2.0 license](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE) | Apache-2.0 |
-| three.js | 3D rendering used by BareHands | [Project](https://github.com/mrdoob/three.js) · [MIT license](https://github.com/mrdoob/three.js/blob/dev/LICENSE) | MIT |
-| Obsidian (optional) | Local notes and memory-vault interface | [Obsidian](https://obsidian.md/) · [Terms of Service](https://obsidian.md/terms) | Proprietary software; governed by Obsidian terms |
-
-BareHands' own README credits Google MediaPipe and three.js. For hosted model inference, the terms of the selected Kilo route and its underlying provider also apply.
-
 ## Demo
 
 **[Watch my JARVIS demonstration on Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)** · [Open the project showcase](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/)
 
-The cover image at the top of this README is project artwork, not a screenshot or a frame from the recording. The Google Drive demo link has been verified to open in a private browser tab without signing in.
-
-
-- [ ] Add a real screenshot or GIF of the running JARVIS voice interface.
-- [ ] Add a real AI Visualizer screenshot, if available.
-- [ ] Add a BareHands screenshot only if I have demonstrated that component in my own setup.
+The cover image at the top of this README is AI-generated project artwork, not a screenshot or a frame from the recording.
 
 ## Architecture
 
@@ -136,7 +113,7 @@ The token is an **OmniRoute endpoint key**, not an Anthropic API key. Backtalk r
 
 My tested alias, `jarvis-kilo`, is a local OmniRoute configuration. It is not a universal alias supplied by this repository. Anyone reproducing the setup must configure their own OmniRoute provider/combo and use that combo's exact model name.
 
-Kilo's free-model lineup changes, and the current documentation describes a limit of 200 free-model requests per hour per IP. Kilo also warns that Auto Free may route prompts and outputs to providers that log them and use them to improve their services. I therefore do not treat this route as suitable for confidential or personal data. Check the current [Kilo free-model guidance](https://kilo.ai/docs/getting-started/using-kilo-for-free), [model catalog](https://kilo.ai/docs/gateway/models-and-providers), and [rate-limit documentation](https://kilo.ai/docs/gateway/usage-and-billing) before relying on it.
+Kilo's free models share a rate-limited allowance (per account when signed in, per IP when anonymous), and the free lineup changes. Auto Free may route prompts and outputs to providers that log them and use them to improve their services, and Kilo describes NVIDIA free endpoints as trial-only with usage logged. I therefore do not use this route for confidential or personal data. See Kilo's [free-model guidance](https://kilo.ai/docs/getting-started/using-kilo-for-free), [rate-limit and cost documentation](https://kilo.ai/docs/getting-started/rate-limits-and-costs) and [model catalog](https://kilo.ai/docs/gateway/models-and-providers).
 
 ## Quick start and current limitations
 
@@ -178,10 +155,10 @@ Example configuration fragment:
 In the PowerShell session used to launch JARVIS, set the environment variable to your **OmniRoute endpoint key**:
 
 ```powershell
-$env:ANTHROPIC_AUTH_TOKEN = "<your-OmniRoute-endpoint-key>"
+$env:ANTHROPIC_AUTH_TOKEN = Read-Host "OmniRoute endpoint key"
 ```
 
-This sets the variable for that PowerShell process and its child processes. Do not replace the placeholder with a real token in a tracked file, screenshot, issue, or chat message.
+This sets the variable for that PowerShell process and its child processes. Using `Read-Host` keeps the entered key out of the command text stored in PowerShell's command history. Never paste the key into tracked files, screenshots, issues, or chats.
 
 ### Launch the voice and face
 
@@ -238,6 +215,7 @@ Backtalk gives the AI agent access to tools on the machine. The exact files and 
 │   └── setup_obsidian_vault.py
 ├── .github/workflows/
 │   └── pages.yml
+├── .gitignore
 ├── LICENSE
 ├── PUBLISH-GUIDE.md
 ├── SECURITY.md
@@ -259,9 +237,29 @@ Before publishing future changes:
 
 See [SECURITY.md](SECURITY.md) and [PUBLISH-GUIDE.md](PUBLISH-GUIDE.md).
 
+## Third-party dependencies and services
+
+I use or document the following third-party software and services. The table identifies the published license or terms for each referenced project/service. It is a source-level reference, not a complete audit of transitive packages, downloaded model weights, or every provider behind a hosted route.
+
+| Dependency or service | Purpose | Project link | License |
+|---|---|---|---|
+| Claude Code CLI | Agent runtime launched by the SDK | [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) | Proprietary software; Anthropic Terms of Service apply |
+| Claude Agent SDK for Python | Python integration library | [SDK repository](https://github.com/anthropics/claude-agent-sdk-python) | Governed by Anthropic's Commercial Terms of Service; check the [repository's LICENSE](https://github.com/anthropics/claude-agent-sdk-python/blob/main/LICENSE) for component-specific terms. |
+| OmniRoute | Local multi-provider model gateway | [OmniRoute](https://github.com/diegosouzapw/OmniRoute) · [MIT license](https://github.com/diegosouzapw/OmniRoute/blob/main/LICENSE) | MIT |
+| Kilo Gateway | Hosted model inference and free-model routing | [Gateway documentation](https://kilo.ai/docs/gateway/models-and-providers) | Hosted service; Kilo and underlying provider terms apply |
+| Faster-Whisper | Local speech recognition | [Project](https://github.com/SYSTRAN/faster-whisper) · [MIT license](https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE) | MIT |
+| Kokoro | Local text-to-speech package | [Project](https://github.com/hexgrad/kokoro) · [Apache-2.0 license](https://github.com/hexgrad/kokoro/blob/main/LICENSE) | Apache-2.0 for the package; verify separate model-asset terms |
+| MediaPipe | Hand tracking used by BareHands | [Project](https://github.com/google-ai-edge/mediapipe) · [Apache-2.0 license](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE) | Apache-2.0 |
+| three.js | 3D rendering used by BareHands | [Project](https://github.com/mrdoob/three.js) · [MIT license](https://github.com/mrdoob/three.js/blob/dev/LICENSE) | MIT |
+| Obsidian (optional) | Local notes and memory-vault interface | [Obsidian](https://obsidian.md/) · [Terms of Service](https://obsidian.md/terms) | Proprietary software; governed by Obsidian terms |
+
+BareHands' own README credits Google MediaPipe and three.js. For hosted model inference, the terms of the selected Kilo route and its underlying provider also apply.
+
 ## Licensing
 
-This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under **AGPL-3.0-or-later**. The portable helper also carries an SPDX identifier.
+This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under **AGPL-3.0-or-later**. The portable helper also carries an SPDX identifier. The cover artwork was AI-generated with ChatGPT; it is not covered by this AGPL statement, and its use is subject to the generating tool's terms.
+
+Cover artwork provenance: AI-generated with ChatGPT.
 
 For upstream components, I retain the original notices and component license files:
 
@@ -273,34 +271,24 @@ See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance and modification detail
 
 ## Roadmap
 
-- [x] Assemble the reviewed upstream component source snapshots.
 - [x] Add the OmniRoute gateway environment and model-configuration patch to Backtalk.
-- [x] Manually verify a model round-trip, matching gateway log, local file read, and spoken voice turn on Windows 11.
-- [x] Publish the repository and deploy the GitHub Pages showcase.
-- [x] Link the Google Drive demonstration.
-- [x] Verify that the Google Drive demo link opens in a private browser tab without signing in.
+- [x] Manually verify on Windows 11: a model round-trip via the alias, a matching OmniRoute log entry, a local file read, and a spoken voice turn.
+- [x] Publish the repository and the GitHub Pages showcase.
 - [ ] Add genuine screenshots or a GIF of the running application.
-- [ ] Confirm whether the cover artwork is AI-generated.
-- [ ] Record upstream snapshot commit SHAs in UPSTREAMS.md.
-- [x] Record the upstream README's AI Visualizer AGPL-3.0-or-later declaration.
-- [x] Record published licenses/terms for the referenced third-party projects and services, with separate model-asset and provider terms noted.
-- [ ] Confirm the original component folders contain no other unreviewed modifications.
 - [ ] Document and test a reproducible clean-Windows installation.
 - [ ] Add repeatable automated or scripted integration checks.
+- [ ] Record upstream snapshot commit SHAs in UPSTREAMS.md.
 
 ## Skills demonstrated
 
 Async Python, Claude Agent SDK integration, LLM gateway routing, environment-based secret handling, open-source license attribution, GitHub Actions, and GitHub Pages.
-
-## Contact
-
-LinkedIn: [Samyak Kothare](https://www.linkedin.com/in/samyak-kothare/).
 
 ## Links
 
 - **Source repository:** [SamyakKothare/jarvis-ai-desktop-assistant](https://github.com/SamyakKothare/jarvis-ai-desktop-assistant)
 - **Project showcase:** [GitHub Pages](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/)
 - **Demo video:** [Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)
+- **LinkedIn:** [Samyak Kothare](https://www.linkedin.com/in/samyak-kothare/)
 
 ---
 

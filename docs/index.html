@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111f">
-  <meta name="description" content="JARVIS is a modular, voice-controlled AI desktop assistant for Windows.">
+  <meta name="description" content="JARVIS is my integration of an open-source voice-agent stack for Windows.">
   <title>JARVIS — Personal AI Desktop Assistant</title>
   <style>
     :root{color-scheme:dark;--bg:#06101d;--panel:#0d1b2b;--line:#17445a;--cyan:#22d3ee;--muted:#a8bdca;--white:#f4fbff}
@@ -17,6 +17,7 @@
     .demo-link{display:inline-block;margin-top:14px;color:var(--cyan);text-decoration:none}.demo-link:hover{text-decoration:underline}
     footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px;font-size:.9rem;color:#7993a3}
     code{color:#a5f3fc}
+    .card a{color:var(--cyan)}
   </style>
 </head>
 <body><main class="wrap">
@@ -37,6 +38,13 @@
     <article class="card"><h3>Visual workspace</h3><p>Separate visualizer and workspace components complement the voice experience.</p></article>
     <article class="card"><h3>Local context</h3><p>Includes upstream memory-vault setup/templates. Personal memory notes stay private and are never published.</p></article>
   </section>
+  <h2>Built on open source</h2>
+  <section class="grid">
+    <article class="card">
+      <h3>Open-source foundation</h3>
+      <p>Integration project built on Jared Rhodenizer's open-source <a href="https://github.com/jaredrhod/backtalk">Backtalk</a>, <a href="https://github.com/jaredrhod/ai-visualizer">AI Visualizer</a>, <a href="https://github.com/jaredrhod/barehands">BareHands</a>, <a href="https://github.com/jaredrhod/fullstack-agent">Fullstack Agent</a> and <a href="https://github.com/jaredrhod/ai-memory-vault">AI Memory Vault</a>. My contribution: an OmniRoute gateway patch to Backtalk, a free-tier model route, and this showcase. See <a href="https://github.com/SamyakKothare/jarvis-ai-desktop-assistant/blob/main/UPSTREAMS.md">UPSTREAMS.md</a> for attribution and modification details.</p>
+    </article>
+  </section>
   <h2 id="demo">Video demonstration</h2>
   <section class="demo">
     <div class="video-frame">
@@ -52,5 +60,5 @@
   </section>
   <h2>Project status</h2>
   <p>This page is a project showcase, not a hosted copy of the Windows desktop application. The repository contains the published source snapshot and project documentation. Installation on a clean Windows machine is not yet independently verified; see the repository README for current tests and limitations.</p>
-  <footer>Independent personal project. Not affiliated with Marvel or any third-party service or dependency mentioned in the documentation.</footer>
+  <footer>Independent personal project. Not affiliated with Marvel or any third-party service or dependency mentioned in the documentation. Cover artwork generated with ChatGPT.</footer>
 </main></body></html>
