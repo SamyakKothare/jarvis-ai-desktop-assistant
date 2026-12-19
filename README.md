@@ -241,7 +241,7 @@ BareHands' own README credits Google MediaPipe and three.js. For hosted model in
 
 This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under **AGPL-3.0-or-later**. The portable helper also carries an SPDX identifier. The cover artwork's origin and rights are noted separately and are not covered by this statement.
 
-Cover artwork provenance: provenance not stated.
+Cover artwork provenance: AI-generated with OpenAI image generation for this project.
 
 For upstream components, I retain the original notices and component license files:
 
