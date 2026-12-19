@@ -12,11 +12,11 @@ This repository combines source snapshots from five independently maintained ups
 
 ## Snapshot provenance
 
-Snapshot commit SHAs were not recorded at import time.
+Snapshot commit SHAs were not recorded at import time; recovering them is on the roadmap.
 
 ## Bundled third-party assets
 
-AI Visualizer ships the VT323 typeface by Peter Hull under the SIL Open Font License 1.1; its notice is included at `ai-visualizer/assets/VT323-OFL.txt` (verify the OFL text file is present). The component also ships `ai-visualizer/assets/thinking.wav`.
+AI Visualizer ships the VT323 typeface by Peter Hull under the SIL Open Font License 1.1; its notice is included at `ai-visualizer/assets/VT323-OFL.txt`. The component also ships `ai-visualizer/assets/thinking.wav`.
 
 ## Modifications
 

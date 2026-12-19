@@ -21,6 +21,24 @@ This repository is an integration and project-assembly effort built around exist
 
 The patch is deliberately small and limited to two upstream Backtalk files.
 
+**Gateway environment propagation** in `backtalk/backtalk/brain.py`:
+
+- I added `_gateway_env(model)` to prepare the environment for the Claude Code CLI process spawned by the Claude Agent SDK.
+- When the gateway is enabled, the helper reads the token at connection time from the environment variable named by `gateway.auth_token_env`. The default name is `ANTHROPIC_AUTH_TOKEN`.
+- It passes `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_MODEL` through `ClaudeAgentOptions(env=...)`.
+- The token value is not stored in the repository or in the example configuration.
+- If the gateway is enabled but its base URL or token is missing, the helper raises `RuntimeError` instead of silently starting as though the intended gateway were available.
+
+**Gateway model selection** in `backtalk/backtalk/config.py`:
+
+- I added an optional `gateway` configuration block.
+- When enabled, `gateway.model` and `gateway.deep_model` override Backtalk's normal and deep model selections.
+- This configuration-level override is the decisive model-selection fix. The SDK passes `options.model` to the CLI as `--model`, and Claude Code gives the startup `--model` argument higher priority than `ANTHROPIC_MODEL`.
+- The `ANTHROPIC_MODEL` value also passed by `_gateway_env()` matches the selected model. It is consistent redundancy, not the decisive override.
+- `ANTHROPIC_BASE_URL` controls where requests are sent; it does not select which model answers them.
+
+See the official [Claude Code model configuration documentation](https://code.claude.com/docs/en/model-config) for model-selection precedence and gateway behavior.
+
 ### Upstream projects and attribution
 
 The following components are existing projects maintained by [Jared Rhodenizer](https://github.com/jaredrhod). I retain their source files, original copyright notices, component documentation, and license files. I do not claim to have created these projects.
@@ -39,7 +57,7 @@ See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance, modification notices, 
 
 **[Watch my JARVIS demonstration on Google Drive](https://drive.google.com/file/d/1p7QTSJ763MXlnxzNWfv6AL2U6NN8hEcu/view?usp=sharing)** · [Open the project showcase](https://samyakkothare.github.io/jarvis-ai-desktop-assistant/)
 
-The cover image at the top of this README is project artwork, not a screenshot or a frame from the recording.
+The cover image at the top of this README is AI-generated project artwork, not a screenshot or a frame from the recording.
 
 ## Architecture
 
@@ -95,7 +113,7 @@ The token is an **OmniRoute endpoint key**, not an Anthropic API key. Backtalk r
 
 My tested alias, `jarvis-kilo`, is a local OmniRoute configuration. It is not a universal alias supplied by this repository. Anyone reproducing the setup must configure their own OmniRoute provider/combo and use that combo's exact model name.
 
-Kilo's public overview lists a limit of 200 free-model requests per hour per IP. Its [rate-limit and cost documentation](https://kilo.ai/docs/getting-started/rate-limits-and-costs) explains that the shared free-model allowance applies per account when signed in or per IP when anonymous. Kilo also warns that Auto Free may route prompts and outputs to providers that log them and use them to improve their services. I therefore do not treat this route as suitable for confidential or personal data. Kilo describes NVIDIA free endpoints as trial-only with usage logged; do not send personal or confidential data. Check the current [Kilo free-model guidance](https://kilo.ai/docs/getting-started/using-kilo-for-free), [model catalog](https://kilo.ai/docs/gateway/models-and-providers), [rate-limit documentation](https://kilo.ai/docs/getting-started/rate-limits-and-costs), and [Kilo's public overview](https://kilo.ai/articles/claude-code-alternatives-for-terminal) before relying on it.
+Kilo's free models share a rate-limited allowance (per account when signed in, per IP when anonymous), and the free lineup changes. Auto Free may route prompts and outputs to providers that log them and use them to improve their services, and Kilo describes NVIDIA free endpoints as trial-only with usage logged. I therefore do not use this route for confidential or personal data. See Kilo's [free-model guidance](https://kilo.ai/docs/getting-started/using-kilo-for-free), [rate-limit and cost documentation](https://kilo.ai/docs/getting-started/rate-limits-and-costs) and [model catalog](https://kilo.ai/docs/gateway/models-and-providers).
 
 ## Quick start and current limitations
 
@@ -239,9 +257,9 @@ BareHands' own README credits Google MediaPipe and three.js. For hosted model in
 
 ## Licensing
 
-This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under **AGPL-3.0-or-later**. The portable helper also carries an SPDX identifier. The cover artwork's origin and rights are noted separately and are not covered by this statement.
+This repository aggregates separately licensed upstream components. The root [LICENSE](LICENSE) file contains the GNU Affero General Public License version 3 text. I release my project-authored files in `scripts/`, `docs/`, `.github/workflows/`, and project documentation including `README.md`, `UPSTREAMS.md`, `PUBLISH-GUIDE.md`, and `SECURITY.md` under **AGPL-3.0-or-later**. The portable helper also carries an SPDX identifier. The cover artwork was AI-generated with ChatGPT; it is not covered by this AGPL statement, and its use is subject to the generating tool's terms.
 
-Cover artwork provenance: AI-generated with OpenAI image generation for this project.
+Cover artwork provenance: AI-generated with ChatGPT.
 
 For upstream components, I retain the original notices and component license files:
 
@@ -253,6 +271,9 @@ See [UPSTREAMS.md](UPSTREAMS.md) for snapshot provenance and modification detail
 
 ## Roadmap
 
+- [x] Add the OmniRoute gateway environment and model-configuration patch to Backtalk.
+- [x] Manually verify on Windows 11: a model round-trip via the alias, a matching OmniRoute log entry, a local file read, and a spoken voice turn.
+- [x] Publish the repository and the GitHub Pages showcase.
 - [ ] Add genuine screenshots or a GIF of the running application.
 - [ ] Document and test a reproducible clean-Windows installation.
 - [ ] Add repeatable automated or scripted integration checks.
